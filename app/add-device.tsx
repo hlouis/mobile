@@ -7,6 +7,7 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
+  Switch,
   Text,
   TextInput,
   View,
@@ -39,6 +40,7 @@ export default function AddDeviceScreen() {
     port?: string;
     label?: string;
     service?: string;
+    secure?: string;
     auto?: string;
   }>();
   const isRepair = Boolean(params.entryId);
@@ -55,6 +57,7 @@ export default function AddDeviceScreen() {
   const [host, setHost] = useState(params.host ?? '');
   const [port, setPort] = useState(params.port ?? DEFAULT_PORT);
   const [serviceName, setServiceName] = useState<string | undefined>(params.service);
+  const [secure, setSecure] = useState(params.secure === '1');
   const [phase, setPhase] = useState<Phase>('idle');
   const [error, setError] = useState<string | null>(null);
   const [nearby, setNearby] = useState<DiscoveredService[]>([]);
@@ -74,6 +77,7 @@ export default function AddDeviceScreen() {
     setHost(service.host);
     setPort(String(service.port));
     setServiceName(service.name);
+    setSecure(false);
     if (!label.trim()) setLabel(service.name);
   };
 
@@ -100,6 +104,7 @@ export default function AddDeviceScreen() {
       const result = await pairWithDevice({
         host: trimmedHost,
         port: portNum,
+        secure,
         installDeviceID,
         installDeviceName: resolveDeviceName(),
         token,
@@ -120,6 +125,7 @@ export default function AddDeviceScreen() {
         label: label.trim() || reusedEntry?.label || trimmedHost,
         host: trimmedHost,
         port: portNum,
+        secure: secure || undefined,
         serviceName: serviceName ?? reusedEntry?.serviceName,
         pairedAt: reusedEntry?.pairedAt ?? new Date().toISOString(),
         pairing: result.pairing,
@@ -161,6 +167,7 @@ export default function AddDeviceScreen() {
     port,
     label,
     serviceName,
+    secure,
     isRepair,
     existingEntry,
     ensureInstallDeviceID,
@@ -264,6 +271,16 @@ export default function AddDeviceScreen() {
             autoCorrect={false}
             keyboardType="number-pad"
           />
+          <Divider />
+          <View style={styles.toggleRow}>
+            <View style={styles.toggleText}>
+              <Text style={[styles.fieldLabel, { color: tokens.text.muted }]}>Use TLS (wss)</Text>
+              <Text style={[styles.toggleHint, { color: tokens.text.muted }]}>
+                Enable when reaching Muxy through an HTTPS reverse proxy.
+              </Text>
+            </View>
+            <Switch value={secure} onValueChange={setSecure} disabled={busy} />
+          </View>
         </View>
 
         {phaseHint ? (
@@ -415,6 +432,16 @@ const styles = StyleSheet.create({
     fontSize: 16,
     paddingVertical: 4,
   },
+  toggleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 12,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+  },
+  toggleText: { flex: 1, gap: 4 },
+  toggleHint: { fontSize: 13 },
   divider: { height: StyleSheet.hairlineWidth },
   statusRow: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 4 },
   statusText: { fontSize: 14 },

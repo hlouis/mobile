@@ -31,6 +31,7 @@ export default function ScanPairScreen() {
           auto: '1',
           ...(payload.serviceName ? { service: payload.serviceName } : {}),
           ...(payload.label ? { label: payload.label } : {}),
+          ...(payload.secure ? { secure: '1' } : {}),
         },
       });
     },

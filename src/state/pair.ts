@@ -1,12 +1,14 @@
 import { isWSError, WSClient, WSError, type Pairing } from '@/transport';
 
 import { newEntryId } from './ids';
+import { wsUrl } from './wsUrl';
 
 export type PairingPhase = 'connecting' | 'authenticating' | 'awaiting-approval';
 
 export type PairInput = {
   host: string;
   port: number;
+  secure?: boolean;
   installDeviceID: string;
   installDeviceName: string;
   token: string;
@@ -34,8 +36,8 @@ export class PairingError extends Error {
 }
 
 export async function pairWithDevice(input: PairInput): Promise<PairResult> {
-  const { host, port, installDeviceID, installDeviceName, token, onPhase } = input;
-  const url = `ws://${host}:${port}`;
+  const { host, port, secure, installDeviceID, installDeviceName, token, onPhase } = input;
+  const url = wsUrl(host, port, secure);
 
   const client = new WSClient({
     url,

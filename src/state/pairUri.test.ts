@@ -69,4 +69,14 @@ describe('parsePairUri', () => {
     expect(out?.serviceName).toBeUndefined();
     expect(out?.label).toBeUndefined();
   });
+
+  it('parses secure flag', () => {
+    expect(parsePairUri('muxy://pair?host=cc.example.com&port=443&secure=1')?.secure).toBe(true);
+    expect(parsePairUri('muxy://pair?host=h&port=443&secure=true')?.secure).toBe(true);
+  });
+
+  it('leaves secure undefined when absent or falsy', () => {
+    expect(parsePairUri('muxy://pair?host=h&port=1')?.secure).toBeUndefined();
+    expect(parsePairUri('muxy://pair?host=h&port=1&secure=0')?.secure).toBeUndefined();
+  });
 });

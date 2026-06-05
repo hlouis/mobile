@@ -11,6 +11,7 @@ export type DeviceEntry = {
   label: string;
   host: string;
   port: number;
+  secure?: boolean;
   serviceName?: string;
   pairedAt: string;
   lastConnectedAt?: string;

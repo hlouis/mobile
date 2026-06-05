@@ -11,6 +11,7 @@ import { resolveDeviceName } from './deviceName';
 import { useDevicesStore } from './devicesStore';
 import { readInstallToken } from './secureTokens';
 import { useSettingsStore } from './settingsStore';
+import { wsUrl } from './wsUrl';
 
 export const client = new WSClient({
   url: 'ws://0.0.0.0:0',
@@ -173,7 +174,7 @@ export function applyActiveDevice(): void {
 
   const token = ++applyToken;
   pendingResolvedAddress = null;
-  client.setUrl(`ws://${active.host}:${active.port}`);
+  client.setUrl(wsUrl(active.host, active.port, active.secure));
   client.connect();
 
   if (!active.serviceName || active.id === DEMO_DEVICE_ID) return;
@@ -183,7 +184,7 @@ export function applyActiveDevice(): void {
     if (!resolved) return;
     if (resolved.host === active.host && resolved.port === active.port) return;
     pendingResolvedAddress = { deviceId: active.id, host: resolved.host, port: resolved.port };
-    client.setUrl(`ws://${resolved.host}:${resolved.port}`);
+    client.setUrl(wsUrl(resolved.host, resolved.port, active.secure));
     client.connect();
   });
 }

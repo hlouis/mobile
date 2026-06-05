@@ -3,6 +3,7 @@ export type PairUriPayload = {
   port: number;
   serviceName?: string;
   label?: string;
+  secure?: boolean;
 };
 
 const SCHEME = 'muxy:';
@@ -27,5 +28,8 @@ export function parsePairUri(input: string): PairUriPayload | null {
   const serviceName = params.get('service')?.trim() || undefined;
   const label = params.get('label')?.trim() || undefined;
 
-  return { host, port, serviceName, label };
+  const secureRaw = params.get('secure')?.trim().toLowerCase();
+  const secure = secureRaw === '1' || secureRaw === 'true' || undefined;
+
+  return { host, port, serviceName, label, secure };
 }

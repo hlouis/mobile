@@ -64,6 +64,7 @@ export default function DevicesScreen() {
           host: entry.host,
           port: String(entry.port),
           label: entry.label,
+          ...(entry.secure ? { secure: '1' } : {}),
         },
       });
     },
