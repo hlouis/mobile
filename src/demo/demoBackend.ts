@@ -317,7 +317,10 @@ export class DemoBackend {
         return { type: 'ok' } as MethodMap[M]['result'];
 
       case 'listProjects':
-        return { type: 'projects', value: this.projects } as MethodMap[M]['result'];
+        return {
+          type: 'projects',
+          value: this.projects.map((p) => ({ ...p, worktrees: this.worktreesByProject[p.id] ?? [] })),
+        } as MethodMap[M]['result'];
 
       case 'selectProject':
         return { type: 'ok' } as MethodMap[M]['result'];

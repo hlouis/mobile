@@ -37,6 +37,7 @@ export type Project = {
   icon?: string;
   logo?: string;
   iconColor?: string;
+  worktrees?: Worktree[];
 };
 
 export type Worktree = {

@@ -10,7 +10,7 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.muxy.app",
+      "bundleIdentifier": "com.hlouis.muxy",
       "infoPlist": {
         "NSLocalNetworkUsageDescription": "Muxy connects to your desktop on the local network to control its terminal sessions.",
         "NSAppTransportSecurity": {
@@ -22,7 +22,7 @@
       "buildNumber": "1"
     },
     "android": {
-      "package": "com.muxy.app",
+      "package": "com.hlouis.muxy",
       "adaptiveIcon": {
         "backgroundColor": "#0B0B0B",
         "foregroundImage": "./assets/images/android-icon-foreground.png"

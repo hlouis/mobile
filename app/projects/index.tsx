@@ -3,7 +3,7 @@ import { Stack, useRouter } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
 
-import { ProjectRow } from '@/components/ProjectRow';
+import { ProjectListItem } from '@/components/ProjectListItem';
 import { useDevicesStore, useProjects, useProjectsStore } from '@/state';
 import { useTokens } from '@/theme';
 
@@ -96,9 +96,7 @@ export default function ProjectsScreen() {
       <FlashList
         data={projects}
         keyExtractor={(p) => p.id}
-        renderItem={({ item }) => (
-          <ProjectRow project={item} onPress={() => router.push({ pathname: '/projects/[id]', params: { id: item.id } })} />
-        )}
+        renderItem={({ item }) => <ProjectListItem project={item} />}
         contentContainerStyle={styles.list}
         ItemSeparatorComponent={() => <View style={{ height: 8 }} />}
         ListEmptyComponent={renderEmpty()}
